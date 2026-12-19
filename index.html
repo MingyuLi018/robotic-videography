@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Robotic Videography — Mingyu Li</title>
+  <meta name="description" content="Explore six synchronized camera and observer views of a wheeled robot tracking a walker in Isaac Sim. See how the camera recovers after a blind turn.">
+  <meta property="og:title" content="Robotic Videography">
+  <meta property="og:description" content="A blind turn, a sudden stop and a moving camera. Watch a robot recover its subject in one take.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://mingyuli.com/robotic-videography/media/corner-outside.webp">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="player.js" defer></script>
+</head>
+<body id="top">
+  <a href="#film" class="skip">Skip to films</a>
+  <header class="wrap mast">
+    <a href="#top" class="brand"><img src="mark.svg" width="35" height="35" alt="">Mingyu Li</a>
+    <nav aria-label="Project"><a href="#film">Films</a><a href="#platform">Platform</a><a href="#results">Results</a></nav>
+    <a class="outlink" href="https://mingyuli.com/">Portfolio <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="wrap intro">
+      <div>
+        <p class="micro kicker">Robotics &amp; cinematography</p>
+        <h1>Robotic Videography<span>.</span></h1>
+      </div>
+      <p class="summary">Can a camera robot lose sight of a walker, find them again and move from a rear shot to a front view in one take?</p>
+    </section>
+    <section class="wrap" id="film" aria-label="Film collection">
+      <div class="theater">
+        <div class="mainstage">
+          <div class="player" id="player" data-view="both" data-state="paused" tabindex="0" role="group" aria-label="Synchronized film player">
+            <div class="frame">
+              <video id="camera" playsinline muted preload="none" aria-label="Onboard camera" poster="media/corner-camera.webp" src="media/corner-camera.mp4"></video>
+              <video id="outside" playsinline muted preload="none" aria-label="Observer camera" poster="media/corner-outside.webp" src="media/corner-outside.mp4"></video>
+            </div>
+            <div class="slate"><span class="liveDot"></span> <span id="takeNo">TAKE 01</span> <span class="slash">/</span> ISAAC SIM</div>
+            <button id="surface" aria-label="Play film"><span class="bigplay"><svg viewBox="0 0 24 24"><path d="M6 3v18l15-9z"/></svg></span></button>
+            <div class="controls">
+              <button id="play" aria-label="Play" title="Play or pause (Space)">
+                <svg viewBox="0 0 24 24" class="start"><path d="M5 3v18l16-9z"/></svg>
+                <svg viewBox="0 0 24 24" class="pause"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+              </button>
+              <span class="time"><span id="now">00:00</span><span class="slash"> / </span><span id="total">00:21</span></span>
+              <input type="range" step="0.01" min="0" max="21" value="0" id="scrub" aria-label="Seek in seconds">
+              <button id="rate" aria-label="Change playback speed" title="Change playback speed">1×</button>
+              <button id="expand" aria-label="Toggle full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+            </div>
+            <div id="issue" hidden role="alert">Playback interrupted. <a id="direct" href="media/corner-camera.mp4">Open the film</a></div>
+          </div>
+          <div class="under">
+            <h2 id="title">The blind turn</h2>
+            <div class="views" role="group" aria-label="Camera view">
+              <button data-angle="camera" aria-pressed="false">Onboard</button>
+              <button data-angle="outside" aria-pressed="false">Observer</button>
+              <button data-angle="both" aria-pressed="true">Both</button>
+            </div>
+          </div>
+          <p id="synopsis">A walker stops behind a pillar. The robot edges forward, finds the walker and waits. When they move again, it passes on the outside and turns the camera back.</p>
+          <div id="chapters" aria-label="Jump to a moment"></div>
+        </div>
+        <aside class="reel" aria-label="Choose a film">
+          <div class="micro index"><span>Shot library</span><span>06 films</span></div>
+          <div id="films"></div>
+        </aside>
+      </div>
+      <noscript><p><a href="media/corner-camera.mp4">Watch the onboard film</a> or <a href="media/corner-outside.mp4">watch from outside</a>. Enable JavaScript to switch angles.</p></noscript>
+    </section>
+    <section class="wrap space" id="platform">
+      <div class="sectionhead">
+        <p class="micro kicker">01 &nbsp; / &nbsp; Platform</p>
+        <h2>Two wheels, three camera axes.</h2>
+      </div>
+      <div class="hardware">
+        <figure><img src="media/assembly.png" width="1600" height="1792" loading="lazy" alt="A rendered TRON 1 on two wheels with a yellow instrument deck"><figcaption>01 &nbsp; / &nbsp; TRON 1 &nbsp; · &nbsp; Wheel-foot configuration</figcaption></figure>
+        <div class="hardware-text">
+          <figure><img src="media/payload.png" width="1600" height="1248" loading="lazy" alt="The modeled gimbal camera, depth module, lidar and circular microphone array"><figcaption>02 &nbsp; / &nbsp; Sensor deck &nbsp; · &nbsp; Design model</figcaption></figure>
+          <h3>Where to drive, where to look</h3>
+          <p>The base takes the wider path around a corner while the gimbal turns toward the walker. This lets the camera keep looking across the aisle even when the wheels point down it.</p>
+          <p>Only the onboard RGB camera and simulated odometry feed the tracking loop. The depth camera, Mid-360 lidar and microphone array are modeled for placement. Balance and wheel contact remain outside this simulation.</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap space" id="results">
+      <div class="sectionhead">
+        <p class="micro kicker">02 &nbsp; / &nbsp; Results</p>
+        <h2>What happens behind the pillar?</h2>
+      </div>
+      <div class="numbers">
+        <div><strong>1.87<span>s</span></strong><p>Without a usable detection</p></div>
+        <div><strong>0.43<span>s</span></strong><p>From walking again to chase command</p></div>
+        <div><strong>171.7<span>°</span></strong><p>Final angle from the rear</p></div>
+        <div><strong>2.25<span>m</span></strong><p>Final horizontal lens distance</p></div>
+      </div>
+      <div class="research">
+        <div><h3>A test of timing</h3><p>The walker follows an independent script. The robot receives no stop time or restart cue. The onboard detector lost the walker for 56 frames in the featured take, then kept a valid track for all 452 remaining frames.</p>
+          <p>We changed the pause and the walking speed to check whether the robot would leave early or try to pass without enough room.</p>
+        </div>
+        <div>
+          <table><caption>Response to changes in the walk</caption><thead><tr><th>Walk</th><th>Restart</th><th>Robot response</th></tr></thead>
+          <tbody>
+            <tr><th>Featured take</th><td>9.37 s</td><td>Chase at 9.80 s</td></tr>
+            <tr><th>Brisker walk</th><td>9.37 s</td><td>Chase at 9.90 s</td></tr>
+            <tr><th>Extra second</th><td>10.37 s</td><td>Chase at 10.97 s</td></tr>
+            <tr><th>Stay still</th><td>None</td><td>Holds at 3.05 m</td></tr>
+            <tr><th>Fast walk</th><td>9.40 s</td><td>Follows from behind</td></tr>
+          </tbody></table>
+          <p class="note">Walking speeds after the stop were 0.56 m/s in the film, 0.62 m/s in both timing comparisons and 0.95 m/s in the fast walk.</p>
+        </div>
+      </div>
+      <details open><summary>How the runs were measured</summary><p>Isaac Sim 6.0.1 advanced at 30 frames per simulated second. Recording two 1920 × 816 views on an RTX 4090 averaged 23.23 updates per wall-clock second. A separate 640 × 272 single-camera run met all 630 control deadlines at 30 Hz. The player uses compressed copies of the synchronized recordings.</p><p>Walker positions were recorded after each command for evaluation. Angles use the aisle direction, with 0° behind and 180° in front. The tests assume one walker, a mapped corridor and an empty approach. They do not establish hardware performance or safety.</p></details>
+      <details><summary>From shot planning to visual tracking</summary><p>We started with six camera moves — hold, pan, dolly, truck, orbit and follow. Eleven templates describe how these moves combine, using subject-relative motion extracted from the E.T. dataset.</p><p>In a 201-frame ROS 2 and Gazebo experiment, a stop event triggered replanning using simulator state. The maximum horizontal framing error fell from 170.1% of frame width in the open-loop comparison to 4.27% with replanning. The Isaac Sim films here use YOLOv8n image detections.</p></details>
+      <details><summary>Predictive panning during an orbit</summary><p>In two separate 30 Hz orbit trials, adding a prediction of the changing line of sight reduced the 95th percentile horizontal framing error from 9.83% to 0.70% of the image width. These figures apply to the orbit segment of those trials.</p></details>
+      <details><summary>Credits and sources</summary><p>Project by <a href="https://mingyuli.com/">Mingyu Li</a>. The films use NVIDIA Isaac Sim and its simulated pedestrian. The robot model adapts the <a href="https://github.com/limxdynamics/tron1-robot-description">LimX Dynamics TRON 1 description</a> with a custom deck, materials, camera mount and wheel details. See the <a href="LICENSE-LimX.txt">upstream license</a>.</p><p>Earlier trajectory work uses <a href="https://github.com/robincourant/the-exceptional-trajectories">E.T. the Exceptional Trajectories</a> by Courant and colleagues. The Gazebo gait study uses <a href="https://fuel.gazebosim.org/1.0/Mingfei/models/actor">Actor by Mingfei</a>, adapted with CPU skinning and root-motion removal under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></details>
+    </section>
+  </main>
+  <footer class="wrap"><a href="#top" class="brand"><img src="mark.svg" alt="" width="28" height="28">Robotic Videography</a><a class="outlink" href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
