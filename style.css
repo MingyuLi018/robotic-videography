@@ -19,8 +19,8 @@ header,footer,.brand,nav,.outlink,.under,.views,.controls,.slate,.index,#chapter
 .identity,.slai{display:flex;align-items:center;white-space:nowrap}
 .slai{margin-left:22px;padding-left:22px;border-left:1px solid var(--line);gap:8px;color:#fff;font-size:10px}
 .slai img{width:4em;height:auto}
-.slai-type{display:grid;gap:.45em;font:600 1em/1 var(--mono);letter-spacing:.23em}
-.slai-type svg{width:7.25em}
+.slai-type{display:grid;gap:.45em;font:600 1em/1 var(--mono)}
+.slai-type svg{width:7.25em;overflow:visible}
 nav,.outlink{color:#d2d7d3;font-size:14px;gap:36px}
 .outlink{gap:9px}
 .outlink span{color:var(--signal);font-size:21px}
